@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveRight India | Complete Car Legal Aid & Motor Vehicles Act Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>DriveRight India</h1>
+            <p>Complete Legal Aid Portal for Car Owners — Exhaustive Clauses, Sub-Clauses, Penalties & Rights under the Motor Vehicles Act, 1988 (Amended 2019) & CMVR.</p>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search Section (e.g., 130, 185, 194B), sub-clause, offense (PUC, tint, hit and run), or keyword...">
+            </div>
+        </div>
+    </header>
+
+    <nav id="navbar">
+        <button class="tab-btn active" onclick="filterCategory('all', this)">All Sections (18)</button>
+        <button class="tab-btn" onclick="filterCategory('licensing', this)">Licensing & Age</button>
+        <button class="tab-btn" onclick="filterCategory('documents', this)">RC, Insurance & PUC</button>
+        <button class="tab-btn" onclick="filterCategory('safety', this)">Road Safety & Speed</button>
+        <button class="tab-btn" onclick="filterCategory('severe', this)">DUI, Accidents & Offenses</button>
+        <button class="tab-btn" onclick="filterCategory('modifications', this)">Modifications & Rules</button>
+        <button class="tab-btn" onclick="filterCategory('rights', this)">Police Stop Rights & Checklist</button>
+    </nav>
+
+    <main>
+        <!-- Laws & Clauses View -->
+        <section id="lawsSection">
+            <div class="section-header">
+                <h2 class="section-title">Motor Vehicles Act & CMVR — Detailed Clauses & Sub-Clauses</h2>
+                <span id="resultCount" class="count-badge">Showing 18 Sections</span>
+            </div>
+            <div class="grid" id="lawCardsContainer"></div>
+        </section>
+
+        <!-- Police Stop Rights & Pre-Drive Checklist View -->
+        <section id="rightsSection" class="hidden">
+            <h2 class="section-title">Mandatory Pre-Drive Checklist (Rule 139 CMVR)</h2>
+            <div class="info-panel">
+                <p class="panel-intro">Under <strong>Rule 139 of the Central Motor Vehicles Rules (CMVR)</strong>, producing digital copies of these 4 documents via <strong>DigiLocker</strong> or <strong>mParivahan</strong> is 100% legally valid across India. Physical originals are not required on the spot.</p>
+                <div class="checklist-item">
+                    <input type="checkbox" id="doc1">
+                    <label for="doc1"><strong>1. Valid Driving Licence (DL)</strong> — Section 3(1) & Section 130(1)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="doc2">
+                    <label for="doc2"><strong>2. Certificate of Registration (RC)</strong> — Section 39 & Section 130(2)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="doc3">
+                    <label for="doc3"><strong>3. Valid Motor Insurance (Minimum Third-Party)</strong> — Section 146(1) & Section 196</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="doc4">
+                    <label for="doc4"><strong>4. Pollution Under Control (PUC) Certificate</strong> — Rule 115(7) CMVR & Section 190(2)</label>
+                </div>
+            </div>
+
+            <h2 class="section-title">Your Legal Rights During a Traffic Police Stop</h2>
+            <div class="info-panel">
+                <ul class="rights-list">
+                    <li><strong>1. Officer Must Be in Uniform (Section 130):</strong> Only a police officer in proper uniform can demand your driving licence or documents. You have the right to note their name and buckle/badge number.</li>
+                    <li><strong>2. Rank Required to Issue Challans:</strong> Under traffic regulations, only an officer of the rank of <strong>Assistant Sub-Inspector (ASI)</strong> or above (indicated by one or more stars on the shoulder strap) can collect a spot fine. Traffic constables can only note down your registration number.</li>
+                    <li><strong>3. Police Cannot Snatch Keys or Deflate Tires:</strong> Nowhere in the Motor Vehicles Act is a traffic officer authorized to forcefully pull keys from your ignition or deflate vehicle tires.</li>
+                    <li><strong>4. Tow-Away Rules (Section 127 & MV Driving Regulations):</strong> Traffic police cannot tow away a parked car if the driver or a licensed occupant is seated inside the vehicle.</li>
+                    <li><strong>5. Breathalyzer Hygiene & Protocol (Section 203):</strong> Under Section 203(1), if an officer demands a breath test, you have the right to insist on a brand-new, sealed disposable mouthpiece opened in front of you.</li>
+                    <li><strong>6. Right to Refuse Spot Payment & Opt for Court (Section 208):</strong> If you believe a fine is wrongful, politely ask for a <strong>Court Challan</strong> instead of paying cash on the spot. You can contest it before a Judicial Magistrate with dashcam or photo evidence.</li>
+                    <li><strong>7. Protection of Good Samaritans (Section 134A):</strong> If you help an accident victim reach a hospital, you cannot be detained, forced to reveal your identity, or held liable for any civil or criminal action.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>DriveRight India</strong> — Open-Source College Legal Awareness Project</p>
+        <p class="footer-sub">Compiled from The Motor Vehicles Act, 1988 (as amended by The Motor Vehicles Amendment Act, 2019) & Central Motor Vehicles Rules (CMVR), 1989.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
