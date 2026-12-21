@@ -131,3 +131,150 @@ const lawsData = [
             "<strong>Sub-clause (a):</strong> Whoever drives or attempts to drive a motor vehicle while having alcohol exceeding <strong>30 mg per 100 ml of blood</strong> detected in a test by a breath analyzer.",
             "<strong>Sub-clause (b):</strong> Driving under the influence of a drug to such an extent as to be incapable of exercising proper control over the vehicle."
         ],
+        fine: "₹10,000 and/or up to 6 months imprisonment (1st offense); ₹15,000 and/or up to 2 years imprisonment (2nd offense within 3 years).",
+        tip: "Book a cab or designated driver if you have consumed any alcohol. Even a single drink can cross the 30 mg/100 ml limit."
+    },
+    {
+        section: "Section 189",
+        category: "severe",
+        title: "Racing and Trials of Speed",
+        clauses: [
+            "<strong>Section 189:</strong> Whoever without the written consent of the State Government permits or takes part in a race or trial of speed of any kind between motor vehicles in any public place."
+        ],
+        fine: "₹5,000 and/or up to 3 months jail (1st offense); ₹10,000 and/or up to 1 year jail (subsequent offense).",
+        tip: "Never engage in street racing or reckless acceleration challenges on public roads."
+    },
+    {
+        section: "Section 134 (Sub-clauses a, b & c) & Section 187",
+        category: "severe",
+        title: "Duty of Driver in Case of Accident and Injury",
+        clauses: [
+            "<strong>Sub-clause (a):</strong> Take all reasonable steps to secure medical attention for the injured person by conveying them to the nearest hospital, unless it is not practicable on account of mob fury.",
+            "<strong>Sub-clause (b):</strong> Give on demand by a police officer any information required, or report the circumstances at the nearest police station within 24 hours.",
+            "<strong>Sub-clause (c):</strong> Give insurance policy details and driver information to the insurer in writing."
+        ],
+        fine: "₹5,000 and/or up to 6 months jail (1st offense); ₹10,000 and/or up to 1 year jail (2nd offense) under Section 187.",
+        tip: "Never flee an accident scene (Hit & Run). If you fear mob violence, drive straight to the nearest police station and report the incident."
+    },
+    {
+        section: "Section 52(1) & Section 182A(4)",
+        category: "modifications",
+        title: "Unauthorized Alteration in Motor Vehicle",
+        clauses: [
+            "<strong>Section 52(1):</strong> No owner of a motor vehicle shall so alter the vehicle that the particulars contained in the Certificate of Registration are at variance with those originally specified by the manufacturer (engine swap, chassis cutting, fuel type change without RTO endorsement)."
+        ],
+        fine: "₹5,000 per alteration + Suspension/Cancellation of Registration Certificate.",
+        tip: "Obtain prior RTO permission before converting to CNG/LPG or changing vehicle color."
+    },
+    {
+        section: "Rule 100(2) CMVR & Supreme Court Directive",
+        category: "modifications",
+        title: "Safety Glass & Tinted Sun-Film Ban",
+        clauses: [
+            "<strong>Rule 100(2) CMVR:</strong> The glass of the windscreen and rear window of every motor vehicle shall be maintained such that Visual Light Transmission (VLT) is not less than <strong>70%</strong>, and side windows not less than <strong>50%</strong>.",
+            "<strong>Supreme Court Ruling (Avishek Goenka vs. Union of India):</strong> Applying any aftermarket black sun-film or tint sheets on car windows is strictly prohibited."
+        ],
+        fine: "₹500 to ₹1,000 on spot + Mandatory removal of sun-film by traffic police.",
+        tip: "Only use factory-fitted OEM UV-cut glass; never paste aftermarket black films or use magnetic window curtains while driving."
+    },
+    {
+        section: "Rule 119 & Rule 120 CMVR / Section 190(2)",
+        category: "modifications",
+        title: "Horns, Multi-Toned Horns & Loud Exhausts",
+        clauses: [
+            "<strong>Rule 119(2) CMVR:</strong> No motor vehicle shall be fitted with any multi-toned horn giving a succession of different notes or with any other sound-producing device giving an unduly harsh, shrill, loud, or alarming noise.",
+            "<strong>Rule 120 CMVR:</strong> Every motor vehicle shall be fitted with a silencer to reduce exhaust noise within prescribed decibel limits."
+        ],
+        fine: "₹1,000 to ₹10,000 under Section 190(2) + Seizure of modified exhaust/pressure horn.",
+        tip: "Stick to factory-fitted horns and stock exhausts; avoid honking in Silent Zones (hospitals, schools, courts)."
+    },
+    {
+        section: "Rule 106 CMVR & Section 177",
+        category: "modifications",
+        title: "Headlight High-Beam & Aftermarket LED Bars",
+        clauses: [
+            "<strong>Rule 106 CMVR:</strong> No headlamp shall be used in a manner that dazzles oncoming traffic; every vehicle must have a functional dipper (low-beam) mechanism.",
+            "<strong>Aftermarket Off-Road LED Bars:</strong> Uncovered auxiliary floodlights/LED light bars mounted on bumpers or roofs are illegal on public roads."
+        ],
+        fine: "₹500 to ₹1,000 under Section 177 / Section 190.",
+        tip: "Always switch to low-beam on city roads and when approaching oncoming traffic on highways."
+    }
+];
+
+const container = document.getElementById('lawCardsContainer');
+const searchInput = document.getElementById('searchInput');
+const lawsSection = document.getElementById('lawsSection');
+const rightsSection = document.getElementById('rightsSection');
+const resultCount = document.getElementById('resultCount');
+
+function renderLaws(list) {
+    container.innerHTML = '';
+    resultCount.textContent = `Showing ${list.length} Section${list.length === 1 ? '' : 's'}`;
+
+    if (list.length === 0) {
+        container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 2rem; background: white; border-radius: 8px; color: var(--muted);">No matching sections or rules found. Try searching for <strong>"130"</strong>, <strong>"seatbelt"</strong>, <strong>"PUC"</strong>, <strong>"tint"</strong>, or <strong>"185"</strong>.</p>`;
+        return;
+    }
+
+    list.forEach(law => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const clausesHTML = law.clauses.map(c => `<li>${c}</li>`).join('');
+
+        card.innerHTML = `
+            <div>
+                <span class="badge">${law.section}</span>
+                <h3>${law.title}</h3>
+                <div class="clauses-box">
+                    <strong>Clauses & Sub-Clauses:</strong>
+                    <ul>${clausesHTML}</ul>
+                </div>
+                <div class="avoid-tip">✔ How to Avoid Fine: ${law.tip}</div>
+            </div>
+            <div class="fine-box">
+                <span class="fine-label">Statutory Penalty:</span>
+                <span class="fine-amount">${law.fine}</span>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function filterCategory(category, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    searchInput.value = '';
+
+    if (category === 'rights') {
+        lawsSection.classList.add('hidden');
+        rightsSection.classList.remove('hidden');
+    } else {
+        rightsSection.classList.add('hidden');
+        lawsSection.classList.remove('hidden');
+        if (category === 'all') {
+            renderLaws(lawsData);
+        } else {
+            renderLaws(lawsData.filter(item => item.category === category));
+        }
+    }
+}
+
+searchInput.addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase().trim();
+    rightsSection.classList.add('hidden');
+    lawsSection.classList.remove('hidden');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('.tab-btn').classList.add('active');
+
+    const filtered = lawsData.filter(law =>
+        law.section.toLowerCase().includes(term) ||
+        law.title.toLowerCase().includes(term) ||
+        law.clauses.some(c => c.toLowerCase().includes(term)) ||
+        law.fine.toLowerCase().includes(term) ||
+        law.tip.toLowerCase().includes(term)
+    );
+    renderLaws(filtered);
+});
+
+// Initial load
+renderLaws(lawsData);
